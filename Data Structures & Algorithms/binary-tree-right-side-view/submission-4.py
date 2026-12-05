@@ -1,0 +1,26 @@
+from collections import deque
+
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+        if not root:
+            return []
+        answer = []
+        q = deque([root])
+        while q:
+            n = len(q)
+            last = None
+            for _ in range(n):
+                last = q.popleft()
+                if last.left:
+                    q.append(last.left)
+                if last.right:
+                    q.append(last.right)
+            answer.append(last.val)
+        return answer
